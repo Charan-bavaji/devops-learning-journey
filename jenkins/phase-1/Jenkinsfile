@@ -1,0 +1,51 @@
+pipeline {
+    agent any
+
+    environment {
+        // TODO: add your environment variables here
+        // TOMCAT_URL = 'http://<your-ec2-ip>:8090'
+    }
+
+    parameters {
+        // TODO: add parameters if used
+        // string(name: 'BRANCH', defaultValue: 'master', description: 'Branch to build')
+    }
+
+    stages {
+        stage('Checkout') {
+            steps {
+                // TODO: paste your actual checkout step
+                git branch: 'master', url: 'https://github.com/Charan-bavaji/<your-repo>.git'
+            }
+        }
+
+        stage('Build') {
+            steps {
+                // TODO: paste your Maven build command
+                sh 'mvn clean package'
+            }
+        }
+
+        stage('Deploy') {
+            when {
+                branch 'master'
+            }
+            steps {
+                // TODO: paste your deploy step
+            }
+        }
+    }
+
+    post {
+        success {
+            echo 'Build succeeded!'
+            // TODO: add email notification step
+        }
+        failure {
+            echo 'Build failed!'
+        }
+        always {
+            echo 'Pipeline finished.'
+        }
+    }
+}

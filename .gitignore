@@ -1,0 +1,20 @@
+# Secrets — never commit these
+*.pem
+*.key
+*.env
+.env*
+credentials.txt
+secrets/
+
+# Terraform state
+*.tfstate
+*.tfstate.backup
+.terraform/
+.terraform.lock.hcl
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
